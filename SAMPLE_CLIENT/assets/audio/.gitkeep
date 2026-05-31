@@ -1,0 +1,3 @@
+Place the background music file here (optional).
+Reference it in data.js → music.
+Supported formats: .mp3, .ogg, .wav

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="دعوة فرح رقمية" />
+  <title>دعوة فرح رقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      if (typeof INVITE === "undefined" || !INVITE) return;
+
+      function addPreload(href, as) {
+        if (!href) return;
+        if (document.querySelector('link[rel="preload"][href="' + href + '"]')) return;
+        var link = document.createElement("link");
+        link.rel = "preload";
+        link.href = href;
+        link.as = as;
+        document.head.appendChild(link);
+      }
+
+      if (INVITE.photos && INVITE.photos[0]) addPreload(INVITE.photos[0], "image");
+    })();
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,500;1,700&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="intro-active">
+
+  <!-- INTRO OVERLAY -->
+  <div class="intro-overlay" id="introOverlay">
+    <button class="intro-skip" id="introSkip" type="button">تخط</button>
+
+    <div class="intro-envelope" id="introEnvelope">
+      <!-- Romantic corner decorations — hearts line art -->
+      <svg class="intro-botanical intro-botanical-tl" viewBox="0 0 120 140" fill="none" aria-hidden="true" color="#1a1a1a">
+        <path d="M0,0 Q22,18 36,45 Q44,68 44,90 Q44,105 46,118" stroke="currentColor" stroke-width="0.4" opacity="0.12"/>
+        <path d="M12,12 C14,9 17,9 19,12 C21,15 16,21 16,21 C16,21 10,15 12,12z" fill="currentColor" opacity="0.07" transform="scale(1.2) translate(4,2)"/>
+        <path d="M22,35 C24,32 27,32 29,35 C31,38 26,44 26,44 C26,44 20,38 22,35z" fill="currentColor" opacity="0.06" transform="scale(1.1) translate(8,10)"/>
+        <path d="M32,65 C34,62 37,62 39,65 C41,68 36,74 36,74 C36,74 30,68 32,65z" fill="currentColor" opacity="0.06"/>
+        <path d="M34,95 C36,92 39,92 41,95 C43,98 38,104 38,104 C38,104 32,98 34,95z" fill="currentColor" opacity="0.05"/>
+        <path d="M38,110 C40,107 43,107 45,110 C47,113 42,119 42,119 C42,119 36,113 38,110z" fill="currentColor" opacity="0.05"/>
+      </svg>
+      <svg class="intro-botanical intro-botanical-br" viewBox="0 0 120 140" fill="none" aria-hidden="true" color="#1a1a1a">
+        <path d="M120,140 Q98,122 84,95 Q76,72 76,50 Q76,35 74,22" stroke="currentColor" stroke-width="0.4" opacity="0.12"/>
+        <path d="M12,12 C14,9 17,9 19,12 C21,15 16,21 16,21 C16,21 10,15 12,12z" fill="currentColor" opacity="0.07" transform="scale(1.2) translate(78,118)"/>
+        <path d="M22,35 C24,32 27,32 29,35 C31,38 26,44 26,44 C26,44 20,38 22,35z" fill="currentColor" opacity="0.06" transform="scale(1.1) translate(72,95)"/>
+        <path d="M32,65 C34,62 37,62 39,65 C41,68 36,74 36,74 C36,74 30,68 32,65z" fill="currentColor" opacity="0.06" transform="translate(56,40)"/>
+        <path d="M34,95 C36,92 39,92 41,95 C43,98 38,104 38,104 C38,104 32,98 34,95z" fill="currentColor" opacity="0.05" transform="translate(52,15)"/>
+        <path d="M38,110 C40,107 43,107 45,110 C47,113 42,119 42,119 C42,119 36,113 38,110z" fill="currentColor" opacity="0.05" transform="translate(48,0)"/>
+      </svg>
+
+      <div class="intro-content">
+        <!-- Top line art — hearts spray -->
+        <svg class="intro-line-art-top" viewBox="0 0 170 70" fill="none" aria-hidden="true" color="#1a1a1a">
+          <path d="M85 70 Q80 50 87 35 Q92 22 85 8" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+          <path d="M84 48 Q68 42 52 46 Q42 50 36 44" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
+          <path d="M88 26 Q108 16 124 22 Q134 28 140 20" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
+          <path d="M83 54 Q72 50 68 55" stroke="currentColor" stroke-width="0.3" opacity="0.16"/>
+          <path d="M86 40 Q98 36 102 41" stroke="currentColor" stroke-width="0.3" opacity="0.16"/>
+          <path d="M86 26 Q76 22 73 27" stroke="currentColor" stroke-width="0.3" opacity="0.14"/>
+          <!-- Center heart -->
+          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.25" transform="scale(0.8) translate(22,4)"/>
+          <!-- Left heart -->
+          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.18" transform="scale(0.55) translate(18,55)"/>
+          <!-- Right heart -->
+          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.18" transform="scale(0.55) translate(145,30)"/>
+          <!-- Small decorative dots -->
+          <circle cx="50" cy="50" r="1" fill="currentColor" opacity="0.1"/>
+          <circle cx="70" cy="55" r="0.8" fill="currentColor" opacity="0.08"/>
+          <circle cx="105" cy="38" r="0.8" fill="currentColor" opacity="0.08"/>
+          <circle cx="125" cy="48" r="1" fill="currentColor" opacity="0.1"/>
+        </svg>
+        <p class="intro-title" id="introTitle">دعوة خاصة لكم</p>
+        <p class="intro-couple-names" id="introCoupleNames"></p>
+        <!-- Bottom line art — heart garland -->
+        <svg class="intro-line-art-bottom" viewBox="0 0 210 75" fill="none" aria-hidden="true" color="#1a1a1a">
+          <path d="M25 18 Q65 55 105 60 Q145 55 185 18" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+          <path d="M45 38 Q52 28 58 18" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
+          <path d="M165 38 Q158 28 152 18" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
+          <path d="M105 60 Q105 55 105 48" stroke="currentColor" stroke-width="0.35" opacity="0.14"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.2" transform="scale(0.7) translate(12,12)"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.2" transform="scale(0.7) translate(215,12)"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.16" transform="scale(0.5) translate(130,62)"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(105,75)"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(55,62)"/>
+          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(280,62)"/>
+          <circle cx="55" cy="44" r="0.8" fill="currentColor" opacity="0.08"/>
+          <circle cx="75" cy="52" r="0.6" fill="currentColor" opacity="0.06"/>
+          <circle cx="135" cy="44" r="0.8" fill="currentColor" opacity="0.08"/>
+          <circle cx="155" cy="48" r="0.6" fill="currentColor" opacity="0.06"/>
+          <circle cx="105" cy="62" r="0.7" fill="currentColor" opacity="0.07"/>
+        </svg>
+        <button class="intro-wax-seal intro-seal" id="introWaxSeal" type="button" aria-label="Open invitation"></button>
+        <p class="intro-tap-text" id="introTapText">اضغط لفتح الدعوة</p>
+      </div>
+    </div>
+
+    <!-- Welcome overlay — shown after seal is tapped -->
+    <div class="intro-welcome" id="introWelcome">
+      <p class="intro-welcome-text" id="introWelcomeText"></p>
+    </div>
+
+    <!-- Particles container — flower petals after opening -->
+    <div class="intro-particles" id="introParticles" aria-hidden="true"></div>
+  </div>
+
+  
+
+
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <main class="invite-shell">
+    <!-- HERO -->
+    <section class="hero card glass" id="hero">
+      <div class="hero-frame" aria-hidden="true">
+        <svg viewBox="0 0 100 100" class="hero-frame-svg" preserveAspectRatio="none">
+          <rect x="2" y="2" width="96" height="96" rx="12" fill="none" stroke="currentColor" stroke-width="0.3" opacity="0.2"/>
+          <rect x="6" y="6" width="88" height="88" rx="8" fill="none" stroke="currentColor" stroke-width="0.2" opacity="0.12"/>
+          <path d="M50,2 Q54,10 50,18 Q46,10 50,2Z" fill="currentColor" opacity="0.08"/>
+          <path d="M50,82 Q54,90 50,98 Q46,90 50,82Z" fill="currentColor" opacity="0.08"/>
+          <path d="M2,50 Q10,54 18,50 Q10,46 2,50Z" fill="currentColor" opacity="0.08"/>
+          <path d="M82,50 Q90,54 98,50 Q90,46 82,50Z" fill="currentColor" opacity="0.08"/>
+          <path d="M12,12 L16,8 M88,12 L84,8 M12,88 L16,92 M88,88 L84,92" stroke="currentColor" stroke-width="0.3" opacity="0.1"/>
+          <circle cx="14" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="0.2" opacity="0.08"/>
+          <circle cx="86" cy="14" r="3" fill="none" stroke="currentColor" stroke-width="0.2" opacity="0.08"/>
+          <circle cx="14" cy="86" r="3" fill="none" stroke="currentColor" stroke-width="0.2" opacity="0.08"/>
+          <circle cx="86" cy="86" r="3" fill="none" stroke="currentColor" stroke-width="0.2" opacity="0.08"/>
+        </svg>
+      </div>
+      <div class="hero-bg">
+        <video class="hero-video" autoplay muted loop playsinline preload="metadata" poster=""></video>
+        <div class="hero-overlay"></div>
+      </div>
+      <div class="top-actions">
+        <button class="pill-btn" id="langToggle" type="button">English</button>
+        <button class="pill-btn" id="musicToggle" type="button">تشغيل الموسيقى</button>
+      </div>
+
+      <div class="monogram" aria-hidden="true">
+        <span class="monogram-letter" id="initFirst">A</span>
+        <span class="monogram-ornament">💕</span>
+        <span class="monogram-letter" id="initLast">M</span>
+      </div>
+
+      <p class="eyebrow" data-i18n="eventType">حفل زفاف</p>
+      <h1 class="couple-title">
+        <span id="groomName">أحمد</span>
+        <span class="ampersand">♥</span>
+        <span id="brideName">منة</span>
+      </h1>
+
+      <div class="date-badge">
+        <span class="date-badge-day" id="dateText">الجمعة 20 ديسمبر 2026</span>
+        <strong class="date-badge-time" id="timeText">الثامنة مساءً</strong>
+      </div>
+
+      <p class="hero-tagline" data-i18n="heroLine">بكل الحب والسرور ندعوكم لمشاركتنا فرحة العمر</p>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="card reveal section-card" id="countdownSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="حتى يومنا" data-i18n-static-en="Until our day">حتى يومنا</span>
+        <h2 class="countdown-title section-title" data-i18n-static-ar="نعدّ اللحظات" data-i18n-static-en="Counting the moments">نعدّ اللحظات</h2>
+      </div>
+      <div class="countdown-divider">
+        <span class="divider-line"></span>
+        <span class="divider-heart">💖</span>
+        <span class="divider-line"></span>
+      </div>
+      <div class="countdown" id="countdown">
+        <div class="countdown-item">
+          <strong id="days">00</strong>
+          <span data-i18n-static-ar="يوم" data-i18n-static-en="DAYS">يوم</span>
+        </div>
+        <div class="countdown-item">
+          <strong id="hours">00</strong>
+          <span data-i18n-static-ar="ساعة" data-i18n-static-en="HOURS">ساعة</span>
+        </div>
+        <div class="countdown-item">
+          <strong id="minutes">00</strong>
+          <span data-i18n-static-ar="دقيقة" data-i18n-static-en="MINUTES">دقيقة</span>
+        </div>
+        <div class="countdown-item">
+          <strong id="seconds">00</strong>
+          <span data-i18n-static-ar="ثانية" data-i18n-static-en="SECONDS">ثانية</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUR STORY -->
+    <section class="card reveal our-story section-card" id="ourStorySection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="رحلتنا معاً" data-i18n-static-en="Our journey">رحلتنا معاً</span>
+        <h2 class="section-title" data-i18n="ourStoryTitle">قصتنا</h2>
+      </div>
+      <div class="our-story-layout">
+        <div class="our-story-text-content">
+          <p class="our-story-subtitle" data-i18n="ourStorySubtitle">من لقاء الصدفة إلى أجمل قصة حب</p>
+          <div class="our-story-text" data-i18n-html="ourStoryText"></div>
+        </div>
+        <div class="our-story-image-wrap" id="ourStoryImageWrap">
+          <img id="ourStoryImage" src="" alt="" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- INVITATION -->
+    <section class="card reveal" id="invitationSection">
+      <div class="inv-wc-grain"></div>
+
+      <!-- ===== ISLAMIC FLORAL FRAME ===== -->
+      <div class="islamic-floral-frame" aria-hidden="true">
+
+        <!-- Top-left floral cluster -->
+        <svg class="islamic-flower islamic-flower-tl" viewBox="0 0 200 260" fill="none">
+          <path d="M5,255 Q25,180 50,120 Q70,75 50,25" stroke="#6f7f66" stroke-width="0.8" opacity="0.18"/>
+          <path d="M50,120 Q80,100 105,108" stroke="#6f7f66" stroke-width="0.6" opacity="0.15"/>
+          <path d="M42,80 Q18,62 8,70" stroke="#6f7f66" stroke-width="0.6" opacity="0.15"/>
+          <path d="M48,160 Q70,148 80,160 Q70,172 48,160Z" fill="#6f7f66" opacity="0.18"/>
+          <path d="M38,104 Q25,94 18,104 Q25,114 38,104Z" fill="#6f7f66" opacity="0.16"/>
+          <path d="M72,115 Q82,107 90,115 Q82,123 72,115Z" fill="#6f7f66" opacity="0.18"/>
+          <g opacity="0.45">
+            <ellipse cx="50" cy="22" rx="4.5" ry="13" fill="white" transform="rotate(0,50,22)"/>
+            <ellipse cx="50" cy="22" rx="4.5" ry="13" fill="white" transform="rotate(45,50,22)"/>
+            <ellipse cx="50" cy="22" rx="4.5" ry="13" fill="white" transform="rotate(90,50,22)"/>
+            <ellipse cx="50" cy="22" rx="4.5" ry="13" fill="white" transform="rotate(135,50,22)"/>
+            <circle cx="50" cy="22" r="3" fill="#b8863a" opacity="0.28"/>
+          </g>
+          <g opacity="0.4" transform="translate(88,100)">
+            <ellipse cx="0" cy="0" rx="3.5" ry="10" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="3.5" ry="10" fill="white" transform="rotate(45)"/>
+            <ellipse cx="0" cy="0" rx="3.5" ry="10" fill="white" transform="rotate(90)"/>
+            <ellipse cx="0" cy="0" rx="3.5" ry="10" fill="white" transform="rotate(135)"/>
+            <circle cx="0" cy="0" r="2.5" fill="#b8863a" opacity="0.25"/>
+          </g>
+          <circle cx="18" cy="48" r="3" fill="white" opacity="0.3"/>
+          <circle cx="65" cy="68" r="2.5" fill="white" opacity="0.28"/>
+          <circle cx="80" cy="130" r="2" fill="white" opacity="0.25"/>
+        </svg>
+
+        <!-- Left side leaves and small flowers -->
+        <svg class="islamic-flower islamic-flower-l" viewBox="0 0 70 400" fill="none">
+          <path d="M5,400 Q25,320 35,260 Q42,200 30,140 Q22,90 35,40" stroke="#6f7f66" stroke-width="0.7" opacity="0.14"/>
+          <path d="M35,260 Q50,245 58,252" stroke="#6f7f66" stroke-width="0.5" opacity="0.12"/>
+          <path d="M30,140 Q12,128 6,136" stroke="#6f7f66" stroke-width="0.5" opacity="0.12"/>
+          <path d="M30,210 Q45,200 52,210 Q45,220 30,210Z" fill="#6f7f66" opacity="0.14"/>
+          <path d="M28,150 Q15,142 10,150 Q15,158 28,150Z" fill="#6f7f66" opacity="0.13"/>
+          <path d="M38,300 Q50,292 56,300 Q50,308 38,300Z" fill="#6f7f66" opacity="0.12"/>
+          <g opacity="0.35" transform="translate(35,35)">
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="2" fill="#b8863a" opacity="0.22"/>
+          </g>
+          <g opacity="0.3" transform="translate(42,260)">
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="1.8" fill="#b8863a" opacity="0.2"/>
+          </g>
+          <circle cx="18" cy="100" r="2.5" fill="white" opacity="0.25"/>
+          <circle cx="18" cy="180" r="2" fill="white" opacity="0.22"/>
+          <circle cx="28" cy="340" r="2.5" fill="white" opacity="0.2"/>
+        </svg>
+
+        <!-- Bottom-left cluster -->
+        <svg class="islamic-flower islamic-flower-bl" viewBox="0 0 220 180" fill="none">
+          <path d="M5,175 Q30,120 60,80 Q90,48 80,10" stroke="#6f7f66" stroke-width="0.8" opacity="0.18"/>
+          <path d="M60,80 Q85,72 105,80" stroke="#6f7f66" stroke-width="0.6" opacity="0.15"/>
+          <path d="M55,50 Q30,40 22,48" stroke="#6f7f66" stroke-width="0.5" opacity="0.14"/>
+          <path d="M48,110 Q65,100 75,110 Q65,120 48,110Z" fill="#6f7f66" opacity="0.17"/>
+          <path d="M58,55 Q45,46 38,55 Q45,64 58,55Z" fill="#6f7f66" opacity="0.15"/>
+          <path d="M82,78 Q92,70 100,78 Q92,86 82,78Z" fill="#6f7f66" opacity="0.16"/>
+          <g opacity="0.42" transform="translate(80,8)">
+            <ellipse cx="0" cy="0" rx="4" ry="11" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="4" ry="11" fill="white" transform="rotate(45)"/>
+            <ellipse cx="0" cy="0" rx="4" ry="11" fill="white" transform="rotate(90)"/>
+            <ellipse cx="0" cy="0" rx="4" ry="11" fill="white" transform="rotate(135)"/>
+            <circle cx="0" cy="0" r="2.8" fill="#b8863a" opacity="0.26"/>
+          </g>
+          <g opacity="0.38" transform="translate(100,75)">
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="3" ry="9" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="2.2" fill="#b8863a" opacity="0.22"/>
+          </g>
+          <circle cx="30" cy="42" r="2.5" fill="white" opacity="0.28"/>
+          <circle cx="30" cy="140" r="3" fill="white" opacity="0.25"/>
+          <circle cx="95" cy="130" r="2" fill="white" opacity="0.22"/>
+        </svg>
+
+        <!-- Bottom edge flowers -->
+        <svg class="islamic-flower islamic-flower-b" viewBox="0 0 500 70" fill="none">
+          <path d="M100,65 Q150,40 200,55 Q250,35 300,50 Q350,38 400,58" stroke="#6f7f66" stroke-width="0.6" opacity="0.12"/>
+          <path d="M180,52 Q192,44 198,52 Q192,60 180,52Z" fill="#6f7f66" opacity="0.13"/>
+          <path d="M280,48 Q292,40 298,48 Q292,56 280,48Z" fill="#6f7f66" opacity="0.12"/>
+          <path d="M370,55 Q382,47 388,55 Q382,63 370,55Z" fill="#6f7f66" opacity="0.11"/>
+          <g opacity="0.32" transform="translate(130,50)">
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="8" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="1.8" fill="#b8863a" opacity="0.2"/>
+          </g>
+          <g opacity="0.3" transform="translate(240,42)">
+            <ellipse cx="0" cy="0" rx="2.5" ry="7" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="7" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="2.5" ry="7" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="1.5" fill="#b8863a" opacity="0.18"/>
+          </g>
+          <g opacity="0.28" transform="translate(340,48)">
+            <ellipse cx="0" cy="0" rx="2" ry="6" fill="white" transform="rotate(0)"/>
+            <ellipse cx="0" cy="0" rx="2" ry="6" fill="white" transform="rotate(60)"/>
+            <ellipse cx="0" cy="0" rx="2" ry="6" fill="white" transform="rotate(120)"/>
+            <circle cx="0" cy="0" r="1.5" fill="#b8863a" opacity="0.18"/>
+          </g>
+          <circle cx="70" cy="52" r="2" fill="white" opacity="0.22"/>
+          <circle cx="190" cy="60" r="2.5" fill="white" opacity="0.2"/>
+          <circle cx="310" cy="55" r="2" fill="white" opacity="0.18"/>
+          <circle cx="420" cy="62" r="2.5" fill="white" opacity="0.2"/>
+        </svg>
+      </div>
+
+      <div class="invitation-content islamic-card">
+        <!-- Islamic additions -->
+        <div class="islamic-only">
+          <p class="islamic-bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</p>
+          <p class="islamic-verse">وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً</p>
+          <div class="islamic-divider"><span></span><span></span><span></span></div>
+        </div>
+
+        <p class="invitation-intro" data-i18n="invitationIntro">نتشرف بحضوركم</p>
+        <p class="invitation-action" data-i18n="invitationAction">في حفل زفاف</p>
+        <h2 class="invitation-names">
+          <span id="invGroomName">أحمد</span>
+          <span class="inv-amp">♥</span>
+          <span class="islamic-amp">&</span>
+          <span id="invBrideName">منة</span>
+        </h2>
+        <div class="invitation-details islamic-date-block">
+          <span id="invDateText">الجمعة 20 ديسمبر 2026</span>
+          <span class="inv-sep" aria-hidden="true">—</span>
+          <span id="invTimeText">الثامنة مساءً</span>
+        </div>
+        <p class="invitation-venue" id="invVenueText">قاعة النور - القاهرة</p>
+      </div>
+    </section>
+
+    <!-- GALLERY -->
+    <section class="card reveal section-card" id="gallerySection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="ذكرياتنا" data-i18n-static-en="Memories">ذكرياتنا</span>
+        <h2 class="section-title" data-i18n-static-ar="صور العروسين" data-i18n-static-en="Couple Photos">صور العروسين</h2>
+      </div>
+      <div class="gallery" id="gallery"></div>
+      <p class="hint" data-i18n-static-ar="ضع الصور داخل مجلد assets/photos بنفس الأسماء المكتوبة في data.js" data-i18n-static-en="Place photos inside assets/photos with the same names written in data.js">ضع الصور داخل مجلد assets/photos بنفس الأسماء المكتوبة في data.js</p>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-hidden="true">
+      <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Close">&times;</button>
+      <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous">‹</button>
+      <img class="lightbox-img" id="lightboxImg" alt="" />
+      <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next">›</button>
+      <div class="lightbox-counter" id="lightboxCounter"></div>
+    </div>
+
+    <!-- VENUE -->
+    <section class="card reveal section-card" id="venueSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="نلتقي هنا" data-i18n-static-en="Join us at">نلتقي هنا</span>
+        <h2 class="section-title" data-i18n-static-ar="مكان الحفل" data-i18n-static-en="Venue">مكان الحفل</h2>
+      </div>
+      <p class="venue" id="venueText">
+        <svg class="venue-pin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          <span id="venueNameSpan">قاعة النور - القاهرة</span>
+      </p>
+      <div class="map-wrap">
+        <iframe id="mapFrame" title="Wedding Location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+      <a class="main-btn venue-btn" id="mapsBtn" target="_blank" rel="noreferrer" data-i18n-static-ar="افتح الموقع على الخريطة" data-i18n-static-en="Open location on map">افتح الموقع على الخريطة</a>
+    </section>
+
+    <!-- GUEST MESSAGE -->
+    <section class="card reveal guest-message section-card" id="guestMessageSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="من القلب" data-i18n-static-en="From the heart">من القلب</span>
+        <h2 class="section-title" data-i18n-static-ar="اترك رسالة للعروسين" data-i18n-static-en="Leave a Message">اترك رسالة للعروسين</h2>
+      </div>
+      <div class="guest-message-form">
+        <input type="text" class="guest-input" id="guestNameInput" placeholder="" data-i18n-static-ar="اسمك (اختياري)" data-i18n-static-en="Your name (optional)" />
+        <textarea class="guest-textarea" id="guestMessageInput" placeholder="" rows="4"></textarea>
+        <p class="guest-message-error" id="guestMessageError"></p>
+        <button class="main-btn guest-message-send" id="guestMessageSend" type="button" data-i18n-static-ar="إرسال عبر واتساب" data-i18n-static-en="Send via WhatsApp">إرسال عبر واتساب</button>
+      </div>
+    </section>
+
+    <!-- GUEST WISHES -->
+    <section class="card reveal wishes section-card" id="wishesSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="مع تحيات" data-i18n-static-en="With love">مع تحيات</span>
+        <h2 class="section-title" data-i18n-static-ar="كلمات المهنئين" data-i18n-static-en="Guest Wishes">كلمات المهنئين</h2>
+      </div>
+      <div class="wishes-grid" id="wishesGrid"></div>
+    </section>
+
+    <!-- SHARE / FOOTER -->
+    <section class="card reveal share-card section-card" id="footerSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="ننتظركم" data-i18n-static-en="We await you">ننتظركم</span>
+        <h2 class="section-title" data-i18n="footer">نسعد بحضوركم</h2>
+      </div>
+      <div class="share-actions">
+        <button class="main-btn share-action-btn" id="shareBtn" type="button" data-i18n-static-ar="مشاركة الدعوة" data-i18n-static-en="Share invitation">مشاركة الدعوة</button>
+        <a class="main-btn share-action-btn rsvp-btn" id="rsvpBtn" target="_blank" rel="noreferrer" data-i18n-static-ar="تأكيد الحضور" data-i18n-static-en="RSVP Now">تأكيد الحضور</a>
+      </div>
+      <a class="ghost-btn" id="whatsappBtn" target="_blank" rel="noreferrer" data-i18n-static-ar="تواصل واتساب" data-i18n-static-en="Contact on WhatsApp">
+        <svg class="wa-icon" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        <span data-i18n-static-ar="تواصل واتساب" data-i18n-static-en="Contact on WhatsApp">تواصل واتساب</span>
+      </a>
+    </section>
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <audio id="bgMusic" preload="none" loop></audio>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+Place your client's gallery photos here.
+Reference them in data.js → photos array.
+Supported formats: .jpg, .jpeg, .png, .webp
