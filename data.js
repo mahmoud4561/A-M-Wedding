@@ -36,6 +36,9 @@ window.INVITE = {
 
     // ISO date for the countdown timer (format: YYYY-MM-DDTHH:MM:SS±HH:MM)
     dateISO: "2026-12-20T20:00:00+02:00",
+    
+    // ISO date for calendar event ending (format: YYYY-MM-DDTHH:MM:SS±HH:MM)
+    dateEndISO: "2026-12-20T23:59:00+02:00",
 
     // Display text for the date (appears in hero & invitation)
     dateText: { ar: "الأحد 20 ديسمبر 2026", en: "Sunday, December 20, 2026" },
@@ -51,7 +54,62 @@ window.INVITE = {
 
     // Google Maps embed URL (shows the map inline on the page)
     // Get this from Google Maps → Share → Embed a map
-    mapsEmbedUrl: "https://www.google.com/maps?q=Villa+Balbiano+Italy&output=embed"
+    mapsEmbedUrl: "https://www.google.com/maps?q=Villa+Balbiano+Italy&output=embed",
+
+    // Wedding Day Timeline
+    timeline: {
+      enabled: true,
+      title: { ar: "برنامج الحفل", en: "Wedding Program" },
+      items: [
+        {
+          time: "06:00 PM",
+          timeAr: "٠٦:٠٠ م",
+          title: { ar: "وصول الضيوف", en: "Guest Arrival" },
+          desc: { ar: "استقبلونا بكل الحب والسرور للاستعداد للحفل", en: "Join us as we welcome our beloved guests" }
+        },
+        {
+          time: "07:00 PM",
+          timeAr: "٠٧:٠٠ م",
+          title: { ar: "عقد القران", en: "Marriage Contract" },
+          desc: { ar: "توثيق عهدنا بحضور عائلاتنا وأحبتنا", en: "The official signing of the marriage contract" }
+        },
+        {
+          time: "08:00 PM",
+          timeAr: "٠٨:٠٠ م",
+          title: { ar: "الزفة والمدخل العظيم", en: "Zaffa & Grand Entrance" },
+          desc: { ar: "دخول العروسين وبداية الفرحة والاحتفال السعيد", en: "Grand entry of the couple and beginning of celebrations" }
+        },
+        {
+          time: "09:30 PM",
+          timeAr: "٠٩:٣٠ م",
+          title: { ar: "وجبة العشاء", en: "Dinner is Served" },
+          desc: { ar: "مأدبة عشاء مميزة على شرف حضوركم الكريم", en: "A delightful dinner is served in honor of our guests" }
+        },
+        {
+          time: "11:00 PM",
+          timeAr: "١١:٠٠ م",
+          title: { ar: "تقطيع الكعكة والصور", en: "Cake Cutting & Photos" },
+          desc: { ar: "لحظة تقطيع الكعكة والتقاط ذكريات لا تنسى معكم", en: "Cutting the wedding cake and taking memorial photos" }
+        }
+      ]
+    },
+
+    // Dress Code details
+    dressCode: {
+      enabled: true,
+      title: { ar: "دليل الملابس", en: "Dress Code" },
+      subtitle: { ar: "يسعدنا أن تشاركونا بألواننا المفضلة", en: "We would love for you to share our favorite colors" },
+      description: {
+        ar: "يسعدنا حضوركم بالملابس الرسمية الأنيقة. يرجى تجنب اللون الأبيض الكامل للنساء تفادياً للتشابه مع العروس.",
+        en: "We would appreciate you wearing elegant formal attire. Kindly ask ladies to avoid wearing solid white."
+      },
+      colors: [
+        { name: { ar: "الوردي الهادئ", en: "Dusty Rose" }, hex: "#bd6a82" },
+        { name: { ar: "البيج الدافئ", en: "Warm Beige" }, hex: "#ebdcc8" },
+        { name: { ar: "الذهبي الراقي", en: "Elegant Gold" }, hex: "#c4944a" },
+        { name: { ar: "الكحلي الكلاسيكي", en: "Classic Navy" }, hex: "#1c2038" }
+      ]
+    }
   },
 
   // ─── PHOTOS ──────────────────────────────────────────────────

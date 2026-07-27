@@ -34,74 +34,91 @@
   <div class="intro-overlay" id="introOverlay">
     <button class="intro-skip" id="introSkip" type="button">تخط</button>
 
-    <div class="intro-envelope" id="introEnvelope">
-      <!-- Romantic corner decorations — hearts line art -->
-      <svg class="intro-botanical intro-botanical-tl" viewBox="0 0 120 140" fill="none" aria-hidden="true" color="#1a1a1a">
-        <path d="M0,0 Q22,18 36,45 Q44,68 44,90 Q44,105 46,118" stroke="currentColor" stroke-width="0.4" opacity="0.12"/>
-        <path d="M12,12 C14,9 17,9 19,12 C21,15 16,21 16,21 C16,21 10,15 12,12z" fill="currentColor" opacity="0.07" transform="scale(1.2) translate(4,2)"/>
-        <path d="M22,35 C24,32 27,32 29,35 C31,38 26,44 26,44 C26,44 20,38 22,35z" fill="currentColor" opacity="0.06" transform="scale(1.1) translate(8,10)"/>
-        <path d="M32,65 C34,62 37,62 39,65 C41,68 36,74 36,74 C36,74 30,68 32,65z" fill="currentColor" opacity="0.06"/>
-        <path d="M34,95 C36,92 39,92 41,95 C43,98 38,104 38,104 C38,104 32,98 34,95z" fill="currentColor" opacity="0.05"/>
-        <path d="M38,110 C40,107 43,107 45,110 C47,113 42,119 42,119 C42,119 36,113 38,110z" fill="currentColor" opacity="0.05"/>
-      </svg>
-      <svg class="intro-botanical intro-botanical-br" viewBox="0 0 120 140" fill="none" aria-hidden="true" color="#1a1a1a">
-        <path d="M120,140 Q98,122 84,95 Q76,72 76,50 Q76,35 74,22" stroke="currentColor" stroke-width="0.4" opacity="0.12"/>
-        <path d="M12,12 C14,9 17,9 19,12 C21,15 16,21 16,21 C16,21 10,15 12,12z" fill="currentColor" opacity="0.07" transform="scale(1.2) translate(78,118)"/>
-        <path d="M22,35 C24,32 27,32 29,35 C31,38 26,44 26,44 C26,44 20,38 22,35z" fill="currentColor" opacity="0.06" transform="scale(1.1) translate(72,95)"/>
-        <path d="M32,65 C34,62 37,62 39,65 C41,68 36,74 36,74 C36,74 30,68 32,65z" fill="currentColor" opacity="0.06" transform="translate(56,40)"/>
-        <path d="M34,95 C36,92 39,92 41,95 C43,98 38,104 38,104 C38,104 32,98 34,95z" fill="currentColor" opacity="0.05" transform="translate(52,15)"/>
-        <path d="M38,110 C40,107 43,107 45,110 C47,113 42,119 42,119 C42,119 36,113 38,110z" fill="currentColor" opacity="0.05" transform="translate(48,0)"/>
-      </svg>
+    <!-- Animated background particles -->
+    <div class="intro-bg-stars" id="introBgStars" aria-hidden="true"></div>
 
-      <div class="intro-content">
-        <!-- Top line art — hearts spray -->
-        <svg class="intro-line-art-top" viewBox="0 0 170 70" fill="none" aria-hidden="true" color="#1a1a1a">
-          <path d="M85 70 Q80 50 87 35 Q92 22 85 8" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
-          <path d="M84 48 Q68 42 52 46 Q42 50 36 44" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
-          <path d="M88 26 Q108 16 124 22 Q134 28 140 20" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
-          <path d="M83 54 Q72 50 68 55" stroke="currentColor" stroke-width="0.3" opacity="0.16"/>
-          <path d="M86 40 Q98 36 102 41" stroke="currentColor" stroke-width="0.3" opacity="0.16"/>
-          <path d="M86 26 Q76 22 73 27" stroke="currentColor" stroke-width="0.3" opacity="0.14"/>
-          <!-- Center heart -->
-          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.25" transform="scale(0.8) translate(22,4)"/>
-          <!-- Left heart -->
-          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.18" transform="scale(0.55) translate(18,55)"/>
-          <!-- Right heart -->
-          <path d="M85,6 C88,1 96,1 99,6 C102,11 92,18 92,18 C92,18 82,11 85,6z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.18" transform="scale(0.55) translate(145,30)"/>
-          <!-- Small decorative dots -->
-          <circle cx="50" cy="50" r="1" fill="currentColor" opacity="0.1"/>
-          <circle cx="70" cy="55" r="0.8" fill="currentColor" opacity="0.08"/>
-          <circle cx="105" cy="38" r="0.8" fill="currentColor" opacity="0.08"/>
-          <circle cx="125" cy="48" r="1" fill="currentColor" opacity="0.1"/>
+    <!-- Decorative corner ornaments -->
+    <svg class="intro-corner intro-corner-tl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M10,110 Q10,10 110,10" stroke="currentColor" stroke-width="0.6" opacity="0.25"/>
+      <path d="M10,90 Q10,30 90,10" stroke="currentColor" stroke-width="0.4" opacity="0.15"/>
+      <circle cx="10" cy="10" r="3" fill="currentColor" opacity="0.3"/>
+      <circle cx="10" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
+      <path d="M10,30 Q22,18 30,10" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+      <path d="M10,50 Q35,25 50,10" stroke="currentColor" stroke-width="0.3" opacity="0.12"/>
+    </svg>
+    <svg class="intro-corner intro-corner-tr" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M110,110 Q110,10 10,10" stroke="currentColor" stroke-width="0.6" opacity="0.25"/>
+      <path d="M110,90 Q110,30 30,10" stroke="currentColor" stroke-width="0.4" opacity="0.15"/>
+      <circle cx="110" cy="10" r="3" fill="currentColor" opacity="0.3"/>
+      <circle cx="110" cy="10" r="6" fill="none" stroke="currentColor" stroke-width="0.5" opacity="0.15"/>
+      <path d="M110,30 Q98,18 90,10" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+    </svg>
+    <svg class="intro-corner intro-corner-bl" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M10,10 Q10,110 110,110" stroke="currentColor" stroke-width="0.6" opacity="0.25"/>
+      <circle cx="10" cy="110" r="3" fill="currentColor" opacity="0.3"/>
+      <path d="M10,90 Q22,102 30,110" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+    </svg>
+    <svg class="intro-corner intro-corner-br" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+      <path d="M110,10 Q110,110 10,110" stroke="currentColor" stroke-width="0.6" opacity="0.25"/>
+      <circle cx="110" cy="110" r="3" fill="currentColor" opacity="0.3"/>
+      <path d="M110,90 Q98,102 90,110" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
+    </svg>
+
+    <!-- Central intro content -->
+    <div class="intro-center" id="introCenterContent">
+      <!-- Top decorative divider -->
+      <div class="intro-divider-top" aria-hidden="true">
+        <svg viewBox="0 0 280 18" fill="none">
+          <line x1="0" y1="9" x2="110" y2="9" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>
+          <path d="M115,9 Q120,3 125,9 Q130,15 135,9 Q140,3 145,9 Q150,15 155,9 Q160,3 165,9" stroke="currentColor" stroke-width="0.6" opacity="0.45" fill="none"/>
+          <line x1="170" y1="9" x2="280" y2="9" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>
+          <circle cx="140" cy="9" r="2.5" fill="currentColor" opacity="0.5"/>
         </svg>
-        <p class="intro-title" id="introTitle">دعوة خاصة لكم</p>
-        <p class="intro-couple-names" id="introCoupleNames"></p>
-        <!-- Bottom line art — heart garland -->
-        <svg class="intro-line-art-bottom" viewBox="0 0 210 75" fill="none" aria-hidden="true" color="#1a1a1a">
-          <path d="M25 18 Q65 55 105 60 Q145 55 185 18" stroke="currentColor" stroke-width="0.5" opacity="0.2"/>
-          <path d="M45 38 Q52 28 58 18" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
-          <path d="M165 38 Q158 28 152 18" stroke="currentColor" stroke-width="0.4" opacity="0.16"/>
-          <path d="M105 60 Q105 55 105 48" stroke="currentColor" stroke-width="0.35" opacity="0.14"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.2" transform="scale(0.7) translate(12,12)"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.35" fill="none" opacity="0.2" transform="scale(0.7) translate(215,12)"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.3" fill="none" opacity="0.16" transform="scale(0.5) translate(130,62)"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(105,75)"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(55,62)"/>
-          <path d="M35,16 C38,11 46,11 49,16 C52,21 42,28 42,28 C42,28 32,21 35,16z" stroke="currentColor" stroke-width="0.25" fill="none" opacity="0.14" transform="scale(0.4) translate(280,62)"/>
-          <circle cx="55" cy="44" r="0.8" fill="currentColor" opacity="0.08"/>
-          <circle cx="75" cy="52" r="0.6" fill="currentColor" opacity="0.06"/>
-          <circle cx="135" cy="44" r="0.8" fill="currentColor" opacity="0.08"/>
-          <circle cx="155" cy="48" r="0.6" fill="currentColor" opacity="0.06"/>
-          <circle cx="105" cy="62" r="0.7" fill="currentColor" opacity="0.07"/>
-        </svg>
-        <button class="intro-wax-seal intro-seal" id="introWaxSeal" type="button" aria-label="Open invitation"></button>
-        <p class="intro-tap-text" id="introTapText">اضغط لفتح الدعوة</p>
       </div>
+
+      <!-- Small eyebrow label -->
+      <p class="intro-eyebrow" id="introEyebrow">دعوة خاصة</p>
+
+      <!-- Main couple names — calligraphic style -->
+      <div class="intro-names-wrap">
+        <p class="intro-name-groom" id="introNameGroom">أحمد</p>
+        <div class="intro-names-separator" aria-hidden="true">
+          <svg viewBox="0 0 60 30" fill="none" width="60">
+            <path d="M5,15 Q15,5 30,15 Q45,25 55,15" stroke="currentColor" stroke-width="0.8" opacity="0.5"/>
+            <circle cx="30" cy="15" r="2.5" fill="currentColor" opacity="0.6"/>
+            <circle cx="8" cy="15" r="1.5" fill="currentColor" opacity="0.35"/>
+            <circle cx="52" cy="15" r="1.5" fill="currentColor" opacity="0.35"/>
+          </svg>
+        </div>
+        <p class="intro-name-bride" id="introNameBride">منة</p>
+      </div>
+
+      <!-- Subtitle tagline -->
+      <p class="intro-subtitle" id="introSubtitle">يسرّنا دعوتكم لمشاركتنا فرحة عمرنا</p>
+
+      <!-- Bottom divider -->
+      <div class="intro-divider-bottom" aria-hidden="true">
+        <svg viewBox="0 0 280 18" fill="none">
+          <line x1="0" y1="9" x2="110" y2="9" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>
+          <path d="M115,9 Q120,3 125,9 Q130,15 135,9 Q140,3 145,9 Q150,15 155,9 Q160,3 165,9" stroke="currentColor" stroke-width="0.6" opacity="0.45" fill="none"/>
+          <line x1="170" y1="9" x2="280" y2="9" stroke="currentColor" stroke-width="0.5" opacity="0.35"/>
+          <circle cx="140" cy="9" r="2.5" fill="currentColor" opacity="0.5"/>
+        </svg>
+      </div>
+
+      <!-- Wax seal CTA -->
+      <button class="intro-wax-seal" id="introWaxSeal" type="button" aria-label="Open invitation">
+        <span class="seal-inner-glyph" aria-hidden="true">❧</span>
+      </button>
+
+      <!-- Tap hint text -->
+      <p class="intro-tap-text" id="introTapInstructions">اضغط الختم لفتح الدعوة</p>
     </div>
 
-    <!-- Welcome overlay — shown after seal is tapped -->
+    <!-- Welcome overlay — shown after opening -->
     <div class="intro-welcome" id="introWelcome">
-      <p class="intro-welcome-text" id="introWelcomeText"></p>
+      <p class="intro-welcome-headline" id="introWelcomeText">أهلاً وسهلاً بكم</p>
+      <p class="intro-welcome-subtext">نورتوا فرحتنا 🌸</p>
     </div>
 
     <!-- Particles container — flower petals after opening -->
@@ -209,6 +226,15 @@
           <img id="ourStoryImage" src="" alt="" loading="lazy" />
         </div>
       </div>
+    </section>
+
+    <!-- TIMELINE -->
+    <section class="card reveal section-card" id="timelineSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="برنامج الحفل" data-i18n-static-en="Wedding Timeline">برنامج الحفل</span>
+        <h2 class="section-title" id="timelineTitle">برنامج اليوم</h2>
+      </div>
+      <div class="timeline" id="timeline"></div>
     </section>
 
     <!-- INVITATION -->
@@ -349,6 +375,19 @@
           <span id="invTimeText">الثامنة مساءً</span>
         </div>
         <p class="invitation-venue" id="invVenueText">قاعة النور - القاهرة</p>
+        
+        <!-- Add to Calendar Action -->
+        <div class="calendar-actions">
+          <button class="calendar-btn" id="addToCalendarBtn" type="button">
+            <svg class="calendar-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <span data-i18n-static-ar="حفظ الموعد في التقويم" data-i18n-static-en="Add to Calendar">حفظ الموعد في التقويم</span>
+          </button>
+          
+          <div class="calendar-dropdown" id="calendarDropdown" aria-hidden="true">
+            <a id="googleCalLink" target="_blank" rel="noreferrer" data-i18n-static-ar="تقويم جوجل" data-i18n-static-en="Google Calendar">تقويم جوجل</a>
+            <a id="appleCalLink" href="#" data-i18n-static-ar="تقويم آبل / أوتلوك" data-i18n-static-en="Apple / Outlook Calendar">تقويم آبل / أوتلوك</a>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -359,7 +398,6 @@
         <h2 class="section-title" data-i18n-static-ar="صور العروسين" data-i18n-static-en="Couple Photos">صور العروسين</h2>
       </div>
       <div class="gallery" id="gallery"></div>
-      <p class="hint" data-i18n-static-ar="ضع الصور داخل مجلد assets/photos بنفس الأسماء المكتوبة في data.js" data-i18n-static-en="Place photos inside assets/photos with the same names written in data.js">ضع الصور داخل مجلد assets/photos بنفس الأسماء المكتوبة في data.js</p>
     </section>
 
     <!-- LIGHTBOX -->
@@ -387,6 +425,22 @@
       <a class="main-btn venue-btn" id="mapsBtn" target="_blank" rel="noreferrer" data-i18n-static-ar="افتح الموقع على الخريطة" data-i18n-static-en="Open location on map">افتح الموقع على الخريطة</a>
     </section>
 
+    <!-- DRESS CODE -->
+    <section class="card reveal section-card" id="dressCodeSection">
+      <div class="section-header">
+        <span class="section-eyebrow" data-i18n-static-ar="دليل الحضور" data-i18n-static-en="Dress Code">دليل الحضور</span>
+        <h2 class="section-title" id="dressCodeTitle">دليل الملابس</h2>
+      </div>
+      <div class="dress-code-content">
+        <p class="dress-code-subtitle" id="dressCodeSubtitle">يسعدنا أن تشاركونا بألواننا المفضلة</p>
+        <p class="dress-code-desc" id="dressCodeDesc"></p>
+        <div class="dress-code-colors">
+          <span class="colors-title" data-i18n-static-ar="لوحة الألوان المقترحة:" data-i18n-static-en="Suggested color palette:">لوحة الألوان المقترحة:</span>
+          <div class="colors-grid" id="paletteColors"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- GUEST MESSAGE -->
     <section class="card reveal guest-message section-card" id="guestMessageSection">
       <div class="section-header">
@@ -404,9 +458,20 @@
     <!-- GUEST WISHES -->
     <section class="card reveal wishes section-card" id="wishesSection">
       <div class="section-header">
-        <span class="section-eyebrow" data-i18n-static-ar="مع تحيات" data-i18n-static-en="With love">مع تحيات</span>
+        <span class="section-eyebrow" data-i18n-static-ar="دفتر التهاني" data-i18n-static-en="Guest Book">دفتر التهاني</span>
         <h2 class="section-title" data-i18n-static-ar="كلمات المهنئين" data-i18n-static-en="Guest Wishes">كلمات المهنئين</h2>
       </div>
+      
+      <!-- Write a new wish directly to the wall -->
+      <div class="wish-form-container">
+        <h3 class="wish-form-title" data-i18n-static-ar="اكتب تهنئتك للعروسين لتظهر على الحائط" data-i18n-static-en="Write your wish to appear on the wall">اكتب تهنئتك للعروسين لتظهر على الحائط</h3>
+        <div class="wish-form-fields">
+          <input type="text" class="guest-input" id="localWishNameInput" placeholder="" data-i18n-static-ar="اسمك الكريم" data-i18n-static-en="Your Name" />
+          <textarea class="guest-textarea" id="localWishTextInput" rows="3" placeholder="" data-i18n-static-ar="اكتب رسالة تهنئة للعروسين 🎉" data-i18n-static-en="Write a congratulatory message for the couple 🎉"></textarea>
+          <button class="main-btn wish-submit-btn" id="localWishSubmitBtn" type="button" data-i18n-static-ar="إضافة التهنئة للحائط" data-i18n-static-en="Post to Wish Wall">إضافة التهنئة للحائط</button>
+        </div>
+      </div>
+
       <div class="wishes-grid" id="wishesGrid"></div>
     </section>
 
@@ -429,6 +494,29 @@
 
   <!-- Back to Top -->
   <button class="back-to-top" id="backToTop" type="button" aria-label="Back to top">↑</button>
+
+  <!-- FLOATING MUSIC PLAYER -->
+  <div class="floating-music-player" id="floatingMusicPlayer" aria-label="Music Player">
+    <!-- Visualizer bars (shown when playing) -->
+    <div class="music-visualizer" id="musicVisualizer">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+    <!-- Main play/pause disc button -->
+    <button class="music-disc-btn" id="musicDiscBtn" type="button" aria-label="Play/Pause Music">
+      <!-- Play icon (shown when paused) -->
+      <svg class="disc-icon disc-icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M8 5v14l11-7z"/>
+      </svg>
+      <!-- Pause icon (shown when playing) -->
+      <svg class="disc-icon disc-icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+      </svg>
+    </button>
+  </div>
 
   <audio id="bgMusic" preload="none" loop></audio>
 

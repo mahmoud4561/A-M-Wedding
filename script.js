@@ -23,9 +23,21 @@ function setLanguage(lang) {
   document.body.dir = lang === "ar" ? "rtl" : "ltr";
 
   $("#langToggle").textContent = lang === "ar" ? "English" : "عربي";
-  $("#musicToggle").textContent = lang === "ar"
-    ? (musicStarted ? "إيقاف الموسيقى" : "تشغيل الموسيقى")
-    : (musicStarted ? "Stop music" : "Play music");
+  const musicToggle = $("#musicToggle");
+  if (musicToggle) {
+    if (musicStarted) {
+      musicToggle.classList.add("playing");
+    } else {
+      musicToggle.classList.remove("playing");
+    }
+    const iconSvg = musicStarted 
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-inline-end:6px;"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>`
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:inline-block;vertical-align:middle;margin-inline-end:6px;"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`;
+    const text = lang === "ar"
+      ? (musicStarted ? "إيقاف الموسيقى" : "تشغيل الموسيقى")
+      : (musicStarted ? "Stop music" : "Play music");
+    musicToggle.innerHTML = `${iconSvg}<span>${text}</span>`;
+  }
 
   $("#initFirst").textContent = INVITE.couple.initials.first;
   $("#initLast").textContent = INVITE.couple.initials.last;
@@ -86,10 +98,28 @@ function setLanguage(lang) {
     nameInput.placeholder = lang === "ar" ? "اسمك (اختياري)" : "Your name (optional)";
   }
 
-  // Re-render wishes on language change
+  // Update local wishes placeholders
+  const localWishName = $("#localWishNameInput");
+  if (localWishName) {
+    localWishName.placeholder = lang === "ar" ? "اسمك الكريم" : "Your name";
+  }
+  const localWishText = $("#localWishTextInput");
+  if (localWishText) {
+    localWishText.placeholder = lang === "ar" ? "اكتب رسالة تهنئة للعروسين 🎉" : "Write a congratulatory message for the couple 🎉";
+  }
+
+  // Re-render wishes, timeline, and dresscode on language change
   const wishesSection = $("#wishesSection");
   if (wishesSection && wishesSection.style.display !== "none") {
     renderWishes();
+  }
+  
+  if (INVITE.event.timeline && INVITE.event.timeline.enabled) {
+    setupTimeline();
+  }
+
+  if (INVITE.event.dressCode && INVITE.event.dressCode.enabled) {
+    setupDressCode();
   }
 
   const whatsappText = encodeURIComponent(getText(INVITE.whatsapp.message));
@@ -101,10 +131,12 @@ function setLanguage(lang) {
   if (INVITE.intro && INVITE.intro.enabled) {
     const title = $("#introTitle");
     if (title) title.textContent = getText(INVITE.intro.title) || (lang === "ar" ? "دعوة خاصة لكم" : "You are invited!");
-    const tap = $("#introTapText");
-    if (tap) tap.textContent = getText(INVITE.intro.tapText) || (lang === "ar" ? "اضغط لفتح الدعوة" : "Tap to open");
+    const tap = $("#introTapInstructions");
+    if (tap) tap.textContent = lang === "ar" ? "اضغط على الختم لفتح الدعوة" : "Tap on seal to open invitation";
     const names = $("#introCoupleNames");
     if (names) names.textContent = `${getText(INVITE.couple.groom)} & ${getText(INVITE.couple.bride)}`;
+    const welcomeMsg = $("#introWelcomeMessage");
+    if (welcomeMsg) welcomeMsg.textContent = lang === "ar" ? (INVITE.intro.welcomeMessage.ar || "نورتوا فرحتنا") : (INVITE.intro.welcomeMessage.en || "Welcome!");
   }
 }
 
@@ -254,34 +286,41 @@ function setupLightbox() {
 function setupMusic() {
   const audio = $("#bgMusic");
   const btn = $("#musicToggle");
+  const floatingPlayer = $("#floatingMusicPlayer");
+  const discBtn = $("#musicDiscBtn");
 
   if (!INVITE.musicEnabled) {
     btn.style.display = "none";
+    if (floatingPlayer) floatingPlayer.style.display = "none";
     return;
   }
 
   audio.src = INVITE.musicFile;
-  btn.addEventListener("click", async () => {
+
+  async function togglePlay() {
     try {
       if (audio.paused) {
-        if (audio.readyState >= 1) {
+        if (audio.currentTime === 0) {
           audio.currentTime = 32;
-        } else {
-          audio.addEventListener("loadedmetadata", () => {
-            audio.currentTime = 32;
-          }, { once: true });
         }
         await audio.play();
         musicStarted = true;
+        if (floatingPlayer) floatingPlayer.classList.add("playing");
       } else {
         audio.pause();
         musicStarted = false;
+        if (floatingPlayer) floatingPlayer.classList.remove("playing");
       }
     } catch (err) {
-      alert(currentLang === "ar" ? "ضع ملف الموسيقى داخل assets/audio" : "Place music file inside assets/audio");
+      console.warn("Audio playback failed or was interrupted", err);
     }
     setLanguage(currentLang);
-  });
+  }
+
+  btn.addEventListener("click", togglePlay);
+  if (discBtn) {
+    discBtn.addEventListener("click", togglePlay);
+  }
 }
 
 function setupCountdown() {
@@ -501,17 +540,38 @@ function setupGuestMessage() {
   });
 }
 
+
+
 function renderWishes() {
   const grid = $("#wishesGrid");
   if (!grid) return;
   grid.innerHTML = "";
 
-  const items = INVITE.wishes && INVITE.wishes.items;
-  if (!items || items.length === 0) {
+  // Get static items
+  let items = [...(INVITE.wishes && INVITE.wishes.items || [])];
+
+  // Get local storage items
+  let localWishesStr = localStorage.getItem("wedding_local_wishes");
+  if (localWishesStr) {
+    try {
+      const localItems = JSON.parse(localWishesStr);
+      localItems.forEach(item => {
+        items.unshift({
+          name: item.name,
+          message: typeof item.message === 'string' ? { ar: item.message, en: item.message } : item.message,
+          isLocal: true
+        });
+      });
+    } catch(e) {
+      console.error(e);
+    }
+  }
+
+  if (items.length === 0) {
     grid.innerHTML = `<p class="hint">${
       currentLang === "ar"
-        ? "لا توجد كلمات بعد. أضفها في data.js"
-        : "No wishes yet. Add them in data.js"
+        ? "لا توجد تهاني بعد. كن أول من يهنئ!"
+        : "No wishes yet. Be the first to congratulate!"
     }</p>`;
     return;
   }
@@ -519,6 +579,9 @@ function renderWishes() {
   items.forEach((item) => {
     const card = document.createElement("div");
     card.className = "wish-card reveal";
+    if (item.isLocal) {
+      card.classList.add("local-wish-card");
+    }
 
     const msg = document.createElement("p");
     msg.className = "wish-message";
@@ -557,6 +620,45 @@ function setupWishes() {
   }
   section.style.display = "";
   renderWishes();
+
+  const submitBtn = $("#localWishSubmitBtn");
+  const nameInput = $("#localWishNameInput");
+  const textInput = $("#localWishTextInput");
+
+  if (submitBtn) {
+    // Prevent duplicate handlers
+    const newSubmitBtn = submitBtn.cloneNode(true);
+    submitBtn.parentNode.replaceChild(newSubmitBtn, submitBtn);
+
+    newSubmitBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const message = textInput.value.trim();
+
+      if (!name || !message) {
+        alert(currentLang === "ar" ? "برجاء كتابة الاسم والتهنئة" : "Please enter your name and wish");
+        return;
+      }
+
+      // Save to local storage
+      let localWishes = [];
+      let localWishesStr = localStorage.getItem("wedding_local_wishes");
+      if (localWishesStr) {
+        try { localWishes = JSON.parse(localWishesStr); } catch(e) {}
+      }
+      localWishes.push({ name, message });
+      localStorage.setItem("wedding_local_wishes", JSON.stringify(localWishes));
+
+      // Clear inputs
+      nameInput.value = "";
+      textInput.value = "";
+
+      // Re-render wishes
+      renderWishes();
+
+      // Show success message
+      alert(currentLang === "ar" ? "تمت إضافة تهنئتك بنجاح شكراً لك! 🎉" : "Your wish has been added successfully, thank you! 🎉");
+    });
+  }
 }
 
 function setupRevealAnimations() {
@@ -580,6 +682,8 @@ function completeIntro() {
   document.body.classList.add("main-revealed");
 }
 
+
+
 function setupIntro() {
   const overlay = $("#introOverlay");
 
@@ -596,76 +700,128 @@ function setupIntro() {
   }
 
   const lang = currentLang;
-  const title = $("#introTitle");
-  title.textContent = lang === "ar"
-    ? (INVITE.intro.title.ar || "دعوة خاصة لكم")
-    : (INVITE.intro.title.en || "You are invited!");
 
-  const tapText = $("#introTapText");
-  tapText.textContent = lang === "ar"
-    ? (INVITE.intro.tapText.ar || "اضغط لفتح الدعوة")
-    : (INVITE.intro.tapText.en || "Tap to open");
+  // Populate groom name
+  const groomEl = $("#introNameGroom");
+  if (groomEl) groomEl.textContent = getText(INVITE.couple.groom);
 
-  const namesEl = $("#introCoupleNames");
-  namesEl.textContent = `${getText(INVITE.couple.groom)} & ${getText(INVITE.couple.bride)}`;
+  // Populate bride name
+  const brideEl = $("#introNameBride");
+  if (brideEl) brideEl.textContent = getText(INVITE.couple.bride);
 
+  // Eyebrow
+  const eyebrow = $("#introEyebrow");
+  if (eyebrow) {
+    eyebrow.textContent = lang === "ar" ? "دعوة خاصة" : "A Special Invitation";
+  }
+
+  // Subtitle
+  const subtitle = $("#introSubtitle");
+  if (subtitle) {
+    subtitle.textContent = lang === "ar"
+      ? "يسرّنا دعوتكم لمشاركتنا فرحة عمرنا"
+      : "We joyfully invite you to share our happiest day";
+  }
+
+  // Tap instructions
+  const tapText = $("#introTapInstructions");
+  if (tapText) {
+    tapText.textContent = lang === "ar"
+      ? "اضغط الختم لفتح الدعوة"
+      : "Tap the seal to open your invitation";
+  }
+
+  // Spawn twinkling background stars
+  spawnIntroStars();
+
+  // Skip button
   const skipBtn = $("#introSkip");
-  skipBtn.textContent = lang === "ar" ? "تخط" : "Skip";
-  skipBtn.addEventListener("click", (e) => {
-    e.stopPropagation();
-    document.body.classList.remove("intro-active");
-    document.body.classList.add("main-revealed");
-    overlay.classList.add("intro-hidden");
-    setTimeout(() => {
-      overlay.style.display = "none";
-      overlay.classList.remove("intro-hidden");
-      completeIntro();
-      document.body.scrollTop = 0;
-      window.scrollTo(0, 0);
-    }, 1200);
-  });
+  if (skipBtn) {
+    skipBtn.textContent = lang === "ar" ? "تخط" : "Skip";
+    skipBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      document.body.classList.remove("intro-active");
+      document.body.classList.add("main-revealed");
+      overlay.classList.add("intro-hidden");
 
-  const seal = $("#introWaxSeal");
-  const envelope = $("#introEnvelope");
+      const audio = $("#bgMusic");
+      if (audio && audio.paused && INVITE.musicEnabled) {
+        audio.currentTime = 32;
+        audio.play().catch(err => console.warn(err));
+        musicStarted = true;
+        setLanguage(currentLang);
+        const floatingPlayer = $("#floatingMusicPlayer");
+        if (floatingPlayer) {
+          floatingPlayer.classList.add("playing");
+          floatingPlayer.classList.add("visible");
+        }
+      }
+
+      setTimeout(() => {
+        overlay.style.display = "none";
+        overlay.classList.remove("intro-hidden");
+        completeIntro();
+        document.body.scrollTop = 0;
+        window.scrollTo(0, 0);
+      }, 1200);
+    });
+  }
+
+  const seal    = $("#introWaxSeal");
   const welcome = $("#introWelcome");
   const welcomeText = $("#introWelcomeText");
   const particles = $("#introParticles");
 
-  if (INVITE.intro.sealImage) {
-    seal.style.backgroundImage = `url('${INVITE.intro.sealImage}')`;
-    seal.style.backgroundSize = "cover";
-    seal.style.backgroundPosition = "center";
-  }
+  if (seal) {
+    seal.addEventListener("click", () => {
+      seal.style.pointerEvents = "none";
+      seal.classList.add("seal-broken");
 
-  seal.addEventListener("click", () => {
-    seal.style.pointerEvents = "none";
+      if (INVITE.intro.showOnce) {
+        localStorage.setItem("wedding_intro_seen", "true");
+      }
 
-    if (INVITE.intro.showOnce) {
-      localStorage.setItem("wedding_intro_seen", "true");
-    }
+      // Start music on seal click
+      const audio = $("#bgMusic");
+      if (audio && audio.paused && INVITE.musicEnabled) {
+        audio.currentTime = 32;
+        audio.play().catch(err => console.warn(err));
+        musicStarted = true;
+        setLanguage(currentLang);
+        const floatingPlayer = $("#floatingMusicPlayer");
+        if (floatingPlayer) {
+          floatingPlayer.classList.add("playing");
+        }
+      }
 
-    seal.classList.add("seal-broken");
-
-    setTimeout(() => {
-      envelope.classList.add("envelope-open");
-
+      // Show welcome overlay after seal breaks
       setTimeout(() => {
-        welcomeText.textContent = lang === "ar"
-          ? (INVITE.intro.welcomeMessage.ar || "نورتوا فرحتنا")
-          : (INVITE.intro.welcomeMessage.en || "Welcome to our celebration");
-        welcome.style.display = "flex";
-        requestAnimationFrame(() => {
-          welcome.classList.add("visible");
-        });
-
-        spawnIntroParticles(particles);
+        if (welcomeText) {
+          welcomeText.textContent = lang === "ar"
+            ? (INVITE.intro.welcomeMessage?.ar || "أهلاً وسهلاً بكم")
+            : (INVITE.intro.welcomeMessage?.en || "Welcome to our celebration");
+        }
+        if (welcome) {
+          welcome.style.display = "flex";
+          requestAnimationFrame(() => {
+            welcome.classList.add("visible");
+          });
+        }
+        if (particles) spawnIntroParticles(particles);
       }, 500);
 
-      const delay = INVITE.intro.autoHideDelay || 2000;
+      // Auto-hide intro and reveal main content
+      const delay = INVITE.intro.autoHideDelay || 1800;
       setTimeout(() => {
         document.body.classList.remove("intro-active");
         document.body.classList.add("main-revealed");
         overlay.classList.add("intro-hidden");
+
+        const floatingPlayer = $("#floatingMusicPlayer");
+        if (floatingPlayer) {
+          floatingPlayer.classList.add("visible");
+        }
+
         setTimeout(() => {
           overlay.style.display = "none";
           overlay.classList.remove("intro-hidden");
@@ -674,8 +830,33 @@ function setupIntro() {
           window.scrollTo(0, 0);
         }, 1200);
       }, delay + 500);
-    }, 400);
-  });
+    });
+  }
+}
+
+function spawnIntroStars() {
+  const container = document.getElementById("introBgStars");
+  if (!container) return;
+
+  const starCount = 60;
+  for (let i = 0; i < starCount; i++) {
+    const star = document.createElement("div");
+    star.className = "intro-star";
+    const size = 1.5 + Math.random() * 3.5;
+    const x = Math.random() * 100;
+    const y = Math.random() * 100;
+    const dur = 1.8 + Math.random() * 3.5;
+    const delay = Math.random() * 4;
+    star.style.cssText = `
+      width: ${size}px;
+      height: ${size}px;
+      left: ${x}%;
+      top: ${y}%;
+      animation-duration: ${dur}s;
+      animation-delay: ${delay}s;
+    `;
+    container.appendChild(star);
+  }
 }
 
 function spawnIntroParticles(container) {
@@ -729,11 +910,300 @@ function init() {
   setupOurStory();
   setupGuestMessage();
   setupWishes();
+  setupTimeline();
+  setupDressCode();
+  setupCalendar();
+  setupBackgroundParticles();
+  setupMouseTrail();
   setupButtons();
   setupScrollProgress();
   setupBackToTop();
   setupRevealAnimations();
   setLanguage("ar");
+}
+
+function setupTimeline() {
+  const section = $("#timelineSection");
+  if (!INVITE.event.timeline || !INVITE.event.timeline.enabled) {
+    if (section) section.style.display = "none";
+    return;
+  }
+  if (section) section.style.display = "";
+  const timelineEl = $("#timeline");
+  if (!timelineEl) return;
+  timelineEl.innerHTML = "";
+
+  INVITE.event.timeline.items.forEach((item, index) => {
+    const isLeft = index % 2 === 0;
+    const div = document.createElement("div");
+    div.className = `timeline-item ${isLeft ? "left" : "right"} reveal`;
+
+    const badge = document.createElement("div");
+    badge.className = "timeline-badge";
+
+    const time = document.createElement("span");
+    time.className = "timeline-time";
+    time.textContent = currentLang === "ar" ? item.timeAr : item.time;
+
+    const title = document.createElement("h3");
+    title.className = "timeline-item-title";
+    title.textContent = getText(item.title);
+
+    const desc = document.createElement("p");
+    desc.className = "timeline-desc";
+    desc.textContent = getText(item.desc);
+
+    div.appendChild(badge);
+    div.appendChild(time);
+    div.appendChild(title);
+    div.appendChild(desc);
+    timelineEl.appendChild(div);
+  });
+
+  if (window.IntersectionObserver) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.05, rootMargin: "0px 0px -20px 0px" });
+
+    timelineEl.querySelectorAll(".timeline-item").forEach((el, i) => {
+      el.style.transitionDelay = `${(i % 3) * 0.1}s`;
+      observer.observe(el);
+    });
+  }
+}
+
+function setupDressCode() {
+  const section = $("#dressCodeSection");
+  if (!INVITE.event.dressCode || !INVITE.event.dressCode.enabled) {
+    if (section) section.style.display = "none";
+    return;
+  }
+  if (section) section.style.display = "";
+
+  const titleEl = $("#dressCodeTitle");
+  if (titleEl) titleEl.textContent = getText(INVITE.event.dressCode.title);
+
+  const subtitleEl = $("#dressCodeSubtitle");
+  if (subtitleEl) subtitleEl.textContent = getText(INVITE.event.dressCode.subtitle);
+
+  const descEl = $("#dressCodeDesc");
+  if (descEl) descEl.textContent = getText(INVITE.event.dressCode.description);
+
+  const colorsGrid = $("#paletteColors");
+  if (colorsGrid) {
+    colorsGrid.innerHTML = "";
+    INVITE.event.dressCode.colors.forEach(color => {
+      const item = document.createElement("div");
+      item.className = "color-item";
+
+      const swatch = document.createElement("div");
+      swatch.className = "color-swatch";
+      swatch.style.backgroundColor = color.hex;
+
+      const name = document.createElement("span");
+      name.className = "color-name";
+      name.textContent = getText(color.name);
+
+      item.appendChild(swatch);
+      item.appendChild(name);
+      colorsGrid.appendChild(item);
+    });
+  }
+}
+
+function setupCalendar() {
+  const btn = $("#addToCalendarBtn");
+  const dropdown = $("#calendarDropdown");
+  if (!btn || !dropdown) return;
+
+  // Clear previous listeners to prevent multiple clicks registration
+  const newBtn = btn.cloneNode(true);
+  btn.parentNode.replaceChild(newBtn, btn);
+
+  newBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dropdown.classList.toggle("active");
+    newBtn.setAttribute("aria-expanded", dropdown.classList.contains("active"));
+  });
+
+  document.addEventListener("click", (e) => {
+    if (!newBtn.contains(e.target) && !dropdown.contains(e.target)) {
+      dropdown.classList.remove("active");
+      newBtn.setAttribute("aria-expanded", "false");
+    }
+  });
+
+  const groom = getText(INVITE.couple.groom).trim();
+  const bride = getText(INVITE.couple.bride).trim();
+  const title = encodeURIComponent(currentLang === "ar" ? `حفل زفاف ${groom} و ${bride}` : `Wedding of ${groom} & ${bride}`);
+  
+  const venue = getText(INVITE.event.venue).trim();
+  const details = encodeURIComponent(currentLang === "ar" ? `نسعد بحضوركم حفل زفافنا. رابط الدعوة: ${window.location.href}` : `We are excited to celebrate our wedding with you. Invitation: ${window.location.href}`);
+  const location = encodeURIComponent(venue);
+
+  function formatGoogleDate(isoString) {
+    const d = new Date(isoString);
+    return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  }
+
+  const startGDate = formatGoogleDate(INVITE.event.dateISO);
+  const endGDate = formatGoogleDate(INVITE.event.dateEndISO || INVITE.event.dateISO);
+
+  $("#googleCalLink").href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${startGDate}/${endGDate}&details=${details}&location=${location}`;
+
+  const summary = currentLang === "ar" ? `حفل زفاف ${groom} و ${bride}` : `Wedding of ${groom} & ${bride}`;
+  const descriptionText = currentLang === "ar" ? `حفل زفاف ${groom} و ${bride}. رابط الدعوة: ${window.location.href}` : `Wedding celebration. Link: ${window.location.href}`;
+  
+  function formatICSDate(isoString) {
+    const d = new Date(isoString);
+    return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  }
+
+  const startICS = formatICSDate(INVITE.event.dateISO);
+  const endICS = formatICSDate(INVITE.event.dateEndISO || INVITE.event.dateISO);
+
+  const icsContent = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//Antigravity//Wedding Invitation//EN",
+    "BEGIN:VEVENT",
+    `UID:wedding-${Date.now()}@wedding-invite`,
+    `DTSTAMP:${formatICSDate(new Date().toISOString())}`,
+    `DTSTART:${startICS}`,
+    `DTEND:${endICS}`,
+    `SUMMARY:${summary}`,
+    `DESCRIPTION:${descriptionText}`,
+    `LOCATION:${venue}`,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ].join("\r\n");
+
+  const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
+  $("#appleCalLink").href = URL.createObjectURL(blob);
+}
+
+function setupBackgroundParticles() {
+  const theme = INVITE.theme || "romantic";
+  let particleInterval = 850;
+  
+  let colors = ["#c4944a", "#ebdcc8", "#b8863a"];
+  let isPetal = false;
+  let isSparkle = false;
+
+  if (theme === "romantic") {
+    colors = ["#ffb3c1", "#ff85a1", "#f08080", "#ffc0cb", "#bd6a82"];
+    isPetal = true;
+    particleInterval = 900;
+  } else if (theme === "islamic") {
+    colors = ["#d4a853", "#b8863a", "#faf3e0", "#ffffff"];
+    isSparkle = true;
+    particleInterval = 700;
+  } else if (theme === "anime") {
+    colors = ["#ffc5d9", "#ffd6e8", "#e3f2fd", "#fff9c4"];
+    isPetal = true;
+    particleInterval = 800;
+  } else {
+    colors = ["#a0a0a0", "#deded8", "#1f1f1c", "#ffffff"];
+    particleInterval = 1300;
+  }
+
+  setInterval(() => {
+    if (document.hidden || document.body.classList.contains("intro-active")) return;
+
+    const p = document.createElement("div");
+    p.className = "bg-particle";
+
+    const size = 6 + Math.random() * 12;
+    const color = colors[Math.floor(Math.random() * colors.length)];
+
+    p.style.width = `${size}px`;
+    
+    if (isPetal) {
+      p.style.height = `${size * 0.6}px`;
+      p.style.borderRadius = "50% 0 50% 0";
+    } else if (isSparkle) {
+      p.style.height = `${size}px`;
+      p.style.borderRadius = "50%";
+      p.style.boxShadow = `0 0 10px ${color}`;
+    } else {
+      p.style.height = `${size}px`;
+      p.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+      p.style.border = `1px solid ${color}`;
+      p.style.background = "transparent";
+    }
+
+    if (p.style.background === "" && (isPetal || isSparkle)) {
+      p.style.background = color;
+    }
+
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.top = `-20px`;
+    
+    const duration = 8 + Math.random() * 8;
+    p.style.animationDuration = `${duration}s`;
+    p.style.opacity = 0.15 + Math.random() * 0.45;
+
+    document.body.appendChild(p);
+    
+    setTimeout(() => p.remove(), duration * 1000);
+  }, particleInterval);
+}
+
+function setupMouseTrail() {
+  if (matchMedia('(hover: none)').matches) return;
+
+  let lastX = 0;
+  let lastY = 0;
+  const minDistance = 6;
+
+  document.addEventListener("mousemove", (e) => {
+    const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+    if (dist < minDistance) return;
+    lastX = e.clientX;
+    lastY = e.clientY;
+
+    const count = Math.random() > 0.6 ? 2 : 1;
+    for (let i = 0; i < count; i++) {
+      const p = document.createElement("div");
+      
+      const rand = Math.random();
+      if (rand < 0.45) {
+        p.className = "sparkle-particle shape-star";
+      } else if (rand < 0.75) {
+        p.className = "sparkle-particle shape-diamond";
+      } else {
+        p.className = "sparkle-particle shape-circle";
+      }
+      
+      const size = 6 + Math.random() * 12;
+      p.style.width = `${size}px`;
+      p.style.height = `${size}px`;
+      
+      p.style.left = `${e.clientX}px`;
+      p.style.top = `${e.clientY}px`;
+
+      const angle = Math.random() * Math.PI * 2;
+      const distance = 15 + Math.random() * 35;
+      const dx = Math.cos(angle) * distance;
+      const dy = Math.sin(angle) * distance;
+      const rot = 90 + Math.random() * 270;
+
+      p.style.setProperty('--dx', `${dx}px`);
+      p.style.setProperty('--dy', `${dy}px`);
+      p.style.setProperty('--rot', `${rot}deg`);
+
+      const duration = 0.5 + Math.random() * 0.4;
+      p.style.animationDuration = `${duration}s`;
+
+      document.body.appendChild(p);
+      setTimeout(() => p.remove(), duration * 1000);
+    }
+  });
 }
 
 document.addEventListener("DOMContentLoaded", init);
